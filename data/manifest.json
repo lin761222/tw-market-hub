@@ -1,0 +1,25 @@
+{
+  "siteName": "台股情報站 · Market Hub",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-23T07:15:00+08:00",
+  "sections": {
+    "morning": {
+      "label": "早盤分析",
+      "schedule": "每個交易日 07:15",
+      "latest": "data/morning/latest.json",
+      "dates": ["2026-12-23"]
+    },
+    "afterHours": {
+      "label": "盤後解析",
+      "schedule": "週一至週五 15:15",
+      "latest": "data/after-hours/latest.json",
+      "dates": ["2026-12-22"]
+    },
+    "analysts": {
+      "label": "分析師摘要",
+      "schedule": "週一至週五 18:15",
+      "latest": "data/analysts/latest.json",
+      "dates": ["2026-12-23"]
+    }
+  }
+}

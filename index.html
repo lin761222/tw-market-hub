@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>台股情報站 · Market Hub</title>
+  <meta name="description" content="早盤分析、盤後解析、分析師摘要整合儀表板 — 以 GitHub JSON 作為單一資料源" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('market_hub_theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">MH</span>
+        <div class="brand-text">
+          <div class="brand-title">台股情報站</div>
+          <div class="brand-sub" id="updated-label">載入最新資料中…</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="報告分類">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="morning">
+          早盤分析 <span class="tab-time">07:15</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="afterHours">
+          盤後解析 <span class="tab-time">15:15</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="analysts">
+          分析師摘要 <span class="tab-time">18:15</span>
+        </button>
+      </nav>
+
+      <div class="controls">
+        <button class="btn-ghost" id="api-btn" type="button" title="檢視 JSON API 串接路徑">
+          JSON API
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換深色與淺色主題">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">深色看盤</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="cors-banner" class="notice-banner is-hidden" role="alert"></div>
+
+    <!-- 早盤分析 -->
+    <section id="panel-morning" class="tab-panel is-active" role="tabpanel"></section>
+
+    <!-- 盤後解析 -->
+    <section id="panel-afterHours" class="tab-panel" role="tabpanel"></section>
+
+    <!-- 分析師摘要 -->
+    <section id="panel-analysts" class="tab-panel" role="tabpanel"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p id="footer-disclaimer">※ 附註：連動僅為參考非保證，開盤仍須觀察台股同族群是否齊漲齊跌。</p>
+      <div class="footer-links">
+        <a href="data/manifest.json" target="_blank" rel="noopener">manifest.json</a>
+        <a href="data/morning/latest.json" target="_blank" rel="noopener">morning/latest.json</a>
+        <a href="data/after-hours/latest.json" target="_blank" rel="noopener">after-hours/latest.json</a>
+        <a href="data/analysts/latest.json" target="_blank" rel="noopener">analysts/latest.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSON API 彈窗 -->
+  <dialog id="api-dialog" class="api-dialog">
+    <div class="dialog-head">
+      <div>
+        <h3>單一資料源 · JSON 串接端點</h3>
+        <p class="muted">推上 GitHub Public Repo 後，網頁、LINE GAS、Notion 與其他平台皆統一讀取以下網址。</p>
+      </div>
+      <button type="button" class="dialog-close" id="api-close" aria-label="關閉">×</button>
+    </div>
+    <div class="api-list" id="api-list"></div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

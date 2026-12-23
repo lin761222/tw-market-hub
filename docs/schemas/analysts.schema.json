@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Analyst Digest Data",
+  "type": "object",
+  "required": [
+    "schemaVersion", "type", "date", "displayDate", "updatedAt",
+    "isPlaceholder", "consensus", "channels"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "type": { "const": "analysts" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "displayDate": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "updatedLabel": { "type": "string" },
+    "isPlaceholder": { "type": "boolean" },
+    "statusMessage": { "type": "string" },
+    "summary": { "type": "string" },
+    "consensus": {
+      "type": "object",
+      "required": ["bullish", "neutral", "bearish"],
+      "properties": {
+        "bullish": { "type": "integer", "minimum": 0 },
+        "neutral": { "type": "integer", "minimum": 0 },
+        "bearish": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "commonThemes": { "type": "array", "items": { "type": "string" } },
+    "divergences": { "type": "array", "items": { "type": "string" } },
+    "sopReminder": { "type": "string" },
+    "notebookLmLinks": { "type": "array", "items": { "type": "string" } },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["channel", "videoTitle", "publishedAt", "stance", "keyPoints", "mentionedStocks", "sopNote"],
+        "properties": {
+          "channel": { "type": "string" },
+          "videoTitle": { "type": "string" },
+          "publishedAt": { "type": "string" },
+          "url": { "type": "string" },
+          "stance": { "type": "string", "enum": ["bullish", "neutral", "bearish"] },
+          "keyPoints": { "type": "array", "items": { "type": "string" } },
+          "mentionedStocks": { "type": "array", "items": { "type": "string" } },
+          "sopNote": { "type": "string" }
+        }
+      }
+    }
+  }
+}

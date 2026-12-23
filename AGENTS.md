@@ -1,0 +1,70 @@
+# AGENTS.md — 台股情報站（Market Hub）跨 AI 更新規範
+
+本文件是本倉庫（GitHub Public Repo）的**唯一共用作業規範**。
+無論由哪個 AI 平台（Antigravity、Claude、Codex、ChatGPT、Gemini 或自動化腳本）執行每日排程，皆必須嚴格遵守本規範更新對應的 JSON 資料檔，以確保網頁（GitHub Pages）與所有下游平台（LINE GAS / Notion）讀取一致結構。
+
+---
+
+## 1. 排程分工表（各改各的 JSON，絕不互覆）
+
+| 任務名稱 | 執行時間（Asia/Taipei） | 寫入目標（同步寫一份 `latest.json` ＋ 一份日期存檔） | 對應 Schema |
+| :--- | :--- | :--- | :--- |
+| **早盤分析** | 週一至週五 **07:15** | `data/morning/latest.json`<br>`data/morning/YYYY-MM-DD.json` | `docs/schemas/morning.schema.json` |
+| **盤後解析** | 週一至週五 **15:15** | `data/after-hours/latest.json`<br>`data/after-hours/YYYY-MM-DD.json` | `docs/schemas/after-hours.schema.json` |
+| **分析師摘要** | 週一至週五 **18:15** | `data/analysts/latest.json`<br>`data/analysts/YYYY-MM-DD.json` | `docs/schemas/analysts.schema.json` |
+
+更新任一區塊後，也請同步更新 `data/manifest.json` 內該區塊的 `dates` 陣列（新日期放前面、去重）與頂層 `generatedAt`（ISO-8601，`+08:00`）。
+
+---
+
+## 2. 數據真實性鐵則（零編造）
+
+1. **只寫真實查到的數據與公開資訊**：嚴禁憑印象填數字、補漲跌幅、捏造 YouTube 連結或編造分析師言論。
+2. **查不到／尚未公布／尚未收盤**：一律填 `"—"`（或註明 `"—（尚未公布）"` / `"—（尚未收盤）"`），絕不拿盤中價冒充收盤價。
+3. **不推薦個股與買賣點**：分析師摘要與台股連動判讀僅作資訊整理與風險控管，禁止給出買賣推薦或目標價。
+4. **必須保留免責聲明**：早盤 `disclaimer` 固定包含「連動僅為參考非保證，開盤仍須觀察台股同族群是否齊漲齊跌。」
+5. **休市日處理**：若當日為台股休市日（國定假日／颱風假），盤後與分析師排程可直接簡短回報休市，不需覆蓋既有 `latest.json`。
+
+---
+
+## 3. 各排程內容重點
+
+### A. 早盤分析（07:15）→ `data/morning/latest.json`
+- **全球與隔夜美股（13 項）**：`NQ=F`、`^SOX`、`ES=F`、`YM=F`、`^VIX`（警戒分級：`<15 平穩 / 15–20 注意 / 20–30 警戒 / >30 恐慌`）、`^TNX`、`DXY`、`TWD=X`、`GC=F`、`TSM`、日經 225、KOSPI、台指期夜盤（05:00 收盤）。
+- **重點 15 檔美股—台股連動**：`MU、LITE、MRVL、AMD、AVGO、INTC、ASML、GOOG、AMZN、MSFT、TSLA、AAPL、NVDA、META、SPCX`
+  - `|漲跌%| >= 1%` 全數放入 `usTwLinks`（依 `|漲跌%|` 由大到小排序）；
+  - `< 1%` 若有重大財報或突發消息放入 `usTwLinks` 並設 `"majorNewsOnly": true`，否則放入 `omittedStocks`。
+- **新聞 5–8 則**（含來源媒體或連結）＋ **重要經濟數據**（FOMC/CPI/非農/PCE = 5 星，零售/PMI/失業金 = 3 星；含台灣時間、預測／前值／實際）。
+- **三大早盤焦點**：族群方向、權值觀察、風險變數。
+
+### B. 盤後解析（15:15）→ `data/after-hours/latest.json`
+- **核心指標**：加權指數、櫃買指數、成交金額、新台幣收盤（可含台指期日盤）。
+- **三大法人買賣超**：外資／投信／自營商／合計（15:15 尚未公告則標 `"amount": null` 或 `"note": "尚未公告"`，絕不編造）。
+- **外資期貨與強弱族群**＋ **重點觀察股（8 檔）**：`2330 台積電、3665 貿聯-KY、2059 川湖、3533 嘉澤、2345 智邦、7769 鴻勁、6442 光聖、2308 台達電`。
+- 若該執行環境有授權 Notion，可同步依 `stock-notion-update` 規則更新 Notion「📈 股票紀錄」。
+
+### C. 分析師摘要（18:15）→ `data/analysts/latest.json`
+- 搜尋當日或最近 1 個交易日之台股分析師 YouTube 最新影片，記錄：
+  - `channel`（頻道名稱）、`videoTitle`（影片標題）、`publishedAt`（`YYYY-MM-DD`）、`url`（查到的真實連結或 `"—"`）
+  - `stance`（`"bullish"` / `"neutral"` / `"bearish"`）
+  - `keyPoints`（大盤多空、主流族群重點陣列）
+  - `mentionedStocks`（點名個股，如 `["2330 台積電"]`）
+  - `sopNote`（風險控管與 SOP 檢核，不給推薦指數；與分析師觀點衝突時以 SOP 為準）
+- 另將所有查到的 YouTube 連結彙整到 `notebookLmLinks` 陣列，方便一鍵複製做字幕深度整理。
+
+---
+
+## 4. 寫入後必跑驗證與 Git 同步流程
+
+1. 確認本機 JSON 通過驗證（無格式錯誤、無缺漏必填欄位）：
+   ```bash
+   python scripts/validate_data.py
+   ```
+2. 若本倉庫已綁定 Git remote，依序同步並推送（避免多個排程互相衝突）：
+   ```bash
+   git pull --rebase
+   git add data/
+   git commit -m "data(<section>): update YYYY-MM-DD"
+   git push
+   ```
+   *(其中 `<section>` 為 `morning`、`after-hours` 或 `analysts`；推送前若沒有任何變更則跳過 commit。)*

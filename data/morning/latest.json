@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "morning",
+  "date": "2026-12-23",
+  "displayDate": "2026/12/23（三）",
+  "updatedAt": "2026-12-23T07:15:00+08:00",
+  "updatedLabel": "台北時間 2026/12/23 07:15",
+  "headline": {
+    "stance": "偏空震盪",
+    "tone": "caution",
+    "summary": "避開受美股重挫波及的半導體與光通訊高估值股，留意台積電（2330）能否守穩夜盤 2,140 元關卡。",
+    "detail": "美國眾議院通過《2026 年出口管制現代化法案》加上標普調降輝達信評至 AA-，引爆隔夜費半重挫 4.57%、VIX 升至 17.35（注意級）、美 10 年期殖利率重返 5.01%；台指期夜盤續跌 334 點收 38,592 點。",
+    "badges": [
+      { "label": "費半", "value": "-4.57%", "direction": "down" },
+      { "label": "台指期夜盤", "value": "-334 點", "direction": "down" },
+      { "label": "VIX", "value": "17.35 注意", "direction": "warn" },
+      { "label": "美 10Y 殖利率", "value": "5.01%", "direction": "warn" }
+    ]
+  },
+  "focusPoints": [
+    {
+      "tag": "族群方向",
+      "title": "AI／光通訊防回吐，非電與櫃買輪動",
+      "body": "費半大跌與 LITE、MRVL 重挫近 10%，早盤光通訊、AI ASIC 與高基期散熱／CCL 恐延續修正；相對地，昨日櫃買僅跌 0.26%，資金轉向低軌衛星、資安、軍工及年底投信／集團作帳股。"
+    },
+    {
+      "tag": "權值觀察",
+      "title": "台積電守 2,140–2,145 元與 38,500 支撐",
+      "body": "台指期夜盤收 38,592 點、台積電期貨收 2,140 點（-15 點）。昨日外資期貨淨空單回補 2,322 口且期現貨維持正價差，留意開低後是否有低接買盤縮小跌幅。"
+    },
+    {
+      "tag": "風險變數",
+      "title": "美債 5%、台幣 33.12 與今晚 PCE 數據",
+      "body": "美 10 年期殖利率重返 5.01%、美元指數站穩 106，新台幣昨收貶至 33.120 元；耶誕節前外資 T+2 結帳賣壓仍在，今晚 21:30 美國將集中公布 11 月 PCE 與 Q3 GDP 終值。"
+    }
+  ],
+  "markets": [
+    {
+      "group": "美股與指數期貨",
+      "items": [
+        { "name": "那指期", "symbol": "NQ=F", "price": "—", "change": "—", "direction": "flat", "note": "無明確結算報價（盤中約 27,420–27,430）；那指現貨收 24,745.98（-1.08%）" },
+        { "name": "費城半導體", "symbol": "^SOX", "price": "9,662.63", "change": "-4.57%", "points": "-462.99", "direction": "down", "note": "出口管制法案與降評衝擊領跌" },
+        { "name": "標普期", "symbol": "ES=F", "price": "—", "change": "—", "direction": "flat", "note": "無明確結算報價（盤中約 7,300–7,370）；標普現貨收 7,318.07（-0.42%）" },
+        { "name": "道瓊期", "symbol": "YM=F", "price": "—", "change": "—", "direction": "flat", "note": "無明確結算報價（盤中約 49,870）；道瓊現貨收 49,781.23（-0.04%）" }
+      ]
+    },
+    {
+      "group": "波動、債匯與原物料",
+      "items": [
+        { "name": "恐慌指數", "symbol": "^VIX", "price": "17.35", "change": "+2.06%", "points": "+0.35", "direction": "warn", "badge": "注意 15–20", "note": "警戒分級：<15 平穩｜15–20 注意｜20–30 警戒｜>30 恐慌" },
+        { "name": "美 10 年期殖利率", "symbol": "^TNX", "price": "5.01%", "change": "約 +4～10 bps", "direction": "warn", "note": "重返 5% 門檻，壓抑高估值科技股與金價" },
+        { "name": "美元指數", "symbol": "DXY", "price": "106.16–106.30", "change": "約 -0.02%～+0.12%", "direction": "flat", "note": "維持高檔強勢整理" },
+        { "name": "台幣匯率", "symbol": "TWD=X", "price": "33.120", "change": "貶 8.8 分", "direction": "down", "note": "12/22 台北外匯收盤，外資匯出壓力仍存" },
+        { "name": "黃金期貨", "symbol": "GC=F", "price": "$3,601–$3,617", "change": "約 -0.6%～-1.0%", "direction": "down", "note": "受高殖利率與強美元壓抑" }
+      ]
+    },
+    {
+      "group": "台積電 ADR、亞股與夜盤",
+      "items": [
+        { "name": "台積電 ADR", "symbol": "TSM", "price": "$347.09", "change": "-3.10%", "direction": "down", "note": "部分來源／盤後見 $342.70" },
+        { "name": "日經 225", "symbol": "^N225", "price": "61,013.60", "change": "-0.69%", "points": "-425.16", "direction": "down", "note": "12/22 收盤，受美晶片管制消息拖累" },
+        { "name": "韓國綜合", "symbol": "KOSPI", "price": "5,173.41", "change": "-2.21%", "points": "-116.93", "direction": "down", "note": "12/22 收盤，科技權值同步走弱" },
+        { "name": "台指期夜盤", "symbol": "TXF", "price": "38,592", "change": "-0.86%", "points": "-334 點", "direction": "down", "note": "12/23 05:00 收盤｜台積電期貨 2,140（-15 點）" }
+      ]
+    }
+  ],
+  "usTwLinks": [
+    {
+      "ticker": "LITE",
+      "name": "Lumentum",
+      "price": "$620.37",
+      "pct": -9.99,
+      "sector": "光通訊／CPO 矽光子",
+      "twLeaders": ["3081 聯亞", "4979 華星光", "3363 上詮", "3450 聯鈞", "6442 光聖"],
+      "impact": "顯著受壓",
+      "verdict": "隨 MRVL 換股併購與科技拋售同步重挫，短線高基期光通訊族群面臨回檔壓力。"
+    },
+    {
+      "ticker": "MRVL",
+      "name": "Marvell",
+      "price": "$159.22",
+      "pct": -9.03,
+      "sector": "AI ASIC／高速傳輸／網通",
+      "twLeaders": ["3661 世芯-KY", "3443 創意", "5269 祥碩", "2345 智邦"],
+      "impact": "顯著受壓",
+      "verdict": "客製化晶片與網通指標大跌，加上昨日智邦重挫餘波，易拖累台股 ASIC 與網通情緒。"
+    },
+    {
+      "ticker": "AMD",
+      "name": "AMD",
+      "price": "$469.26",
+      "pct": -7.07,
+      "sector": "AI 晶片／先進封裝／伺服器",
+      "twLeaders": ["2330 台積電", "3711 日月光投控", "2382 廣達", "3231 緯創", "3653 健策"],
+      "impact": "受壓",
+      "verdict": "AI GPU 陣營遭出口管制議題全面修正，壓抑高階封裝與伺服器代工早盤表現。"
+    },
+    {
+      "ticker": "INTC",
+      "name": "Intel",
+      "price": "$55.59",
+      "pct": -6.10,
+      "sector": "PC／伺服器供應鏈與載板",
+      "twLeaders": ["2357 華碩", "2353 宏碁", "2317 鴻海", "2382 廣達"],
+      "impact": "中性偏受壓",
+      "verdict": "晶圓代工執行疑慮與產業拋售交織，PC 品牌與傳統伺服器供應鏈難獲提振。"
+    },
+    {
+      "ticker": "ASML",
+      "name": "ASML",
+      "price": "$1,338.66",
+      "pct": -4.96,
+      "sector": "半導體設備／EUV 供應鏈",
+      "twLeaders": ["3131 弘塑", "3583 辛耘", "6187 萬潤", "3413 京鼎", "3680 家登"],
+      "impact": "受壓",
+      "verdict": "公司示警美國新法案恐衝擊中國設備維修業務，影響台廠半導體設備與耗材評價。"
+    },
+    {
+      "ticker": "NVDA",
+      "name": "NVIDIA",
+      "price": "$134.93",
+      "pct": -4.60,
+      "sector": "AI 伺服器／散熱／CCL",
+      "twLeaders": ["2330 台積電", "2317 鴻海", "2382 廣達", "3017 奇鋐", "2383 台光電"],
+      "impact": "顯著受壓",
+      "verdict": "出口管制法案過關疊加標普信評調降至 AA-，台廠 AI 伺服器、散熱與銅箔基板承壓。"
+    },
+    {
+      "ticker": "MU",
+      "name": "Micron",
+      "price": "$769.36",
+      "pct": -3.83,
+      "sector": "DRAM／NAND／記憶體封測",
+      "twLeaders": ["2408 南亞科", "2344 華邦電", "8299 群聯", "3260 威剛", "2449 京元電子"],
+      "impact": "受壓",
+      "verdict": "財報利多後出現獲利了結賣壓，留意台股記憶體族群跟隨美光回吐漲幅。"
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom",
+      "price": "$387.86",
+      "pct": -2.98,
+      "sector": "AI ASIC／網通交換器／PCB",
+      "twLeaders": ["2345 智邦", "2383 台光電", "3443 創意", "3661 世芯-KY"],
+      "impact": "偏受壓",
+      "verdict": "大漲後遭獲利調節，不利昨日已弱勢的網通與高階 PCB／CCL 族群止穩。"
+    },
+    {
+      "ticker": "SPCX",
+      "name": "SpaceX",
+      "price": "$147.83",
+      "pct": -2.60,
+      "sector": "低軌衛星／太空通訊",
+      "twLeaders": ["3491 昇達科", "2313 華通", "6285 啟碁", "2314 台揚"],
+      "impact": "短線壓抑帶題材",
+      "verdict": "股價隨大盤拉回，但星艦成功回收助推器，留意台股低軌衛星族群是否抗跌。"
+    },
+    {
+      "ticker": "META",
+      "name": "Meta",
+      "price": "$732.04",
+      "pct": 1.31,
+      "sector": "雲端資料中心伺服器",
+      "twLeaders": ["2382 廣達", "3231 緯創", "6669 緯穎", "2345 智邦"],
+      "impact": "局部支撐",
+      "verdict": "少數逆勢收紅的 CSP 巨頭，有助緩解部分雲端伺服器 ODM 賣壓。"
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon",
+      "price": "$272.83",
+      "pct": 1.19,
+      "sector": "AWS 伺服器／雲端 ASIC",
+      "twLeaders": ["6669 緯穎", "3661 世芯-KY", "2345 智邦", "2382 廣達"],
+      "impact": "局部支撐",
+      "verdict": "AWS 資本支出需求仍在，為少數偏多訊號，但能否抗衡費半跌勢仍待觀察。"
+    },
+    {
+      "ticker": "TSLA",
+      "name": "Tesla",
+      "price": "$392.16",
+      "pct": 0.16,
+      "sector": "電動車／車用電子",
+      "twLeaders": ["2308 台達電", "1536 和大", "3665 貿聯-KY", "3019 亞光"],
+      "impact": "中性觀望",
+      "verdict": "漲幅 <1% 但傳出解散與 SpaceX 合併探索委員會之重大消息，對台股車電鏈影響有限。",
+      "majorNewsOnly": true
+    }
+  ],
+  "omittedStocks": [
+    { "ticker": "GOOG", "pct": 0.10, "price": "$286.02", "reason": "<1% 且無當日重大財報或突發消息" },
+    { "ticker": "MSFT", "pct": 0.03, "price": "$458.91", "reason": "<1% 且無當日重大財報或突發消息" },
+    { "ticker": "AAPL", "pct": -0.14, "price": "$341.54", "reason": "<1% 且無當日重大財報或突發消息" }
+  ],
+  "news": [
+    { "category": "總經／政策", "title": "美眾院 331:0 通過《2026 年出口管制現代化法案》", "summary": "送交總統待簽署，雖刪除國會否決個別許可等條款保留緩衝，仍引爆費半重挫 4.57%。", "source": "鉅亨網、聯合新聞網" },
+    { "category": "美股／科技", "title": "標普降評輝達至 AA-、展望負向", "summary": "指其內控與出口合規調查風險升高；輝達揭露台灣未具名客戶出口合規風險，經濟部已聯繫研議因應。", "source": "Seeking Alpha、鉅亨網、工商時報" },
+    { "category": "美股／科技", "title": "黃仁勳年終信揭露 2027 兩大戰略", "summary": "喊出「全力以赴（I'm all in）」，點名貨櫃式 AI 系統「DSX POD」與太空運算平台「Kyber Galaxy」。", "source": "聯合新聞網、永豐金證券" },
+    { "category": "台股／總經", "title": "台灣 11 月外銷訂單寫歷史新高", "summary": "金額達 1,309.8 億美元（年增 79.4%、連 22 紅），AI 與 HPC 強勁需求帶動累計前 11 月破兆美元。", "source": "鉅亨網、聯合新聞網" },
+    { "category": "美股／併購", "title": "Marvell 與 Lumentum 併購案定調股東會日", "summary": "1,150 億美元全股票併購案（1 股 LITE 換 4.5 股 MRVL）於 12/22 遞交聯合委託書，訂 2027/2/9 投票。", "source": "StockTitan、Lumentum 官網" },
+    { "category": "科技／車電", "title": "SpaceX 星艦成功回收；TSLA 傳擱置合併探索", "summary": "星艦完成機械臂回收助推器里程碑；另傳出特斯拉已解散探索與 SpaceX 合併的委員會。", "source": "永豐金證券、Motley Fool" },
+    { "category": "股匯／債市", "title": "美債殖利率站上 5.01%、台股昨挫 853 點", "summary": "台股 12/22 收 38,667.49 點失守月線，三大法人賣超 178.5 億元，新台幣收貶 8.8 分至 33.120 元。", "source": "TradingEconomics、聯合新聞網、中央社" }
+  ],
+  "economicCalendar": [
+    { "stars": 5, "name": "美國 11 月核心 PCE 物價指數（MoM）", "time": "12/23（三）21:30", "forecast": "+0.2%", "previous": "+0.3%", "actual": "—（尚未公布）" },
+    { "stars": 5, "name": "美國 11 月 PCE 物價指數（MoM）", "time": "12/23（三）21:30", "forecast": "約 +0.1%", "previous": "+0.3%", "actual": "—（尚未公布）" },
+    { "stars": 4, "name": "美國 Q3 實質 GDP 年化季增率（終值）", "time": "12/23（三）21:30", "forecast": "4.3%", "previous": "4.3%", "actual": "—（尚未公布）" },
+    { "stars": 3, "name": "美國初領失業金人數（截至 12/19 當週）", "time": "12/23（三）21:30*", "forecast": "19.0 萬人", "previous": "18.1 萬人", "actual": "—（尚未公布）" },
+    { "stars": 3, "name": "美國 11 月耐久財訂單初值（MoM）", "time": "12/23（三）21:30", "forecast": "-0.5%", "previous": "+0.2%", "actual": "—（尚未公布）" },
+    { "stars": 2, "name": "美國 11 月新屋銷售（年化）", "time": "12/23（三）晚間", "forecast": "約 65 萬戶", "previous": "70.1 萬戶", "actual": "—（尚未公布）" }
+  ],
+  "calendarNote": "本週五（12/25）美國耶誕節休市，12/24（四）平安夜美股提前於台灣時間 12/25 02:00 收盤；本月 CPI 已於 12/10 公布，本週無 FOMC 與非農數據。*部分行事曆將失業金列於 12/24。",
+  "disclaimer": "連動僅為參考非保證，開盤仍須觀察台股同族群是否齊漲齊跌。"
+}

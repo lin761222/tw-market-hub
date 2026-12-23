@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Morning Brief Data",
+  "type": "object",
+  "required": [
+    "schemaVersion", "type", "date", "displayDate", "updatedAt", "updatedLabel",
+    "headline", "focusPoints", "markets", "usTwLinks", "omittedStocks",
+    "news", "economicCalendar", "calendarNote", "disclaimer"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "type": { "const": "morning" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "displayDate": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "updatedLabel": { "type": "string" },
+    "headline": {
+      "type": "object",
+      "required": ["stance", "tone", "summary", "detail", "badges"],
+      "properties": {
+        "stance": { "type": "string" },
+        "tone": { "type": "string" },
+        "summary": { "type": "string" },
+        "detail": { "type": "string" },
+        "badges": { "type": "array" }
+      }
+    },
+    "focusPoints": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["tag", "title", "body"]
+      }
+    },
+    "markets": { "type": "array", "minItems": 1 },
+    "usTwLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ticker", "name", "price", "pct", "sector", "twLeaders", "impact", "verdict"]
+      }
+    },
+    "omittedStocks": { "type": "array" },
+    "news": { "type": "array" },
+    "economicCalendar": { "type": "array" },
+    "calendarNote": { "type": "string" },
+    "disclaimer": { "type": "string" }
+  }
+}
