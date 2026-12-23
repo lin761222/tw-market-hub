@@ -19,6 +19,10 @@ REQUIRED = {
         "schemaVersion", "type", "date", "displayDate", "updatedAt",
         "isPlaceholder", "consensus", "channels",
     ],
+    "data/radar/latest.json": [
+        "schemaVersion", "type", "date", "displayDate", "updatedAt", "updatedLabel",
+        "marketOutlook", "strongSectors", "weakeningSectors", "roundLevels", "intradaySignals",
+    ],
     "data/manifest.json": ["siteName", "schemaVersion", "generatedAt", "sections"],
 }
 

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "type": "radar",
+  "date": "2026-12-23",
+  "displayDate": "2026/12/23（三）",
+  "updatedAt": "2026-12-24T02:16:00+08:00",
+  "updatedLabel": "台北時間 2026/12/23 盤面雷達（含截圖整理）",
+  "marketOutlook": {
+    "title": "開盤預判（依參考版型建置）",
+    "direction": "偏空",
+    "tone": "down",
+    "note": "版型已建立；目前未接入自建 5 年回測模型，暫不顯示未經驗證之勝率或點數預測，後續可由排程每日存入預測並於收盤自動對答案。",
+    "score": "—",
+    "gapEstimate": "—",
+    "signalStrength": "偏空觀察",
+    "history": {
+      "totalHitRate": "—",
+      "recent20HitRate": "—",
+      "resolvedDays": 0,
+      "recentLogs": [
+        {
+          "date": "12/23",
+          "call": "偏空",
+          "actual": "收 37,271.13（-3.61%）",
+          "detail": "費半 -4.57%・台積電 ADR -3.10%・VIX 17.35"
+        }
+      ]
+    }
+  },
+  "strongSectors": {
+    "basis": "依 12/22 收盤資料整理（參考截圖）",
+    "watchNote": "PQC 連兩日漲停股開盤跳空幅度",
+    "groups": [
+      {
+        "name": "PQC／網通",
+        "badge": "逆勢強勢",
+        "stocks": [
+          { "code": "3704", "name": "合勤控", "close": "55.8", "pct": "+9.84%", "limitUp": true },
+          { "code": "5388", "name": "中磊", "close": "93.2", "pct": "+9.91%", "limitUp": true },
+          { "code": "3596", "name": "智易", "close": "189.5", "pct": "+9.86%", "limitUp": true }
+        ]
+      },
+      {
+        "name": "IC 設計",
+        "badge": "逆勢強勢",
+        "stocks": [
+          { "code": "2379", "name": "瑞昱", "close": "850", "pct": "+9.96%", "limitUp": true },
+          { "code": "4919", "name": "新唐", "close": "123.5", "pct": "+9.78%", "limitUp": true }
+        ]
+      },
+      {
+        "name": "數位雲端／資安",
+        "badge": "族群 +1.64%",
+        "stocks": [
+          { "code": "7765", "name": "中華資安", "close": "614", "pct": "+8.29%", "limitUp": false }
+        ]
+      },
+      {
+        "name": "資訊服務",
+        "badge": "族群 +1.38%",
+        "stocks": [
+          { "code": "2471", "name": "資通", "close": "101", "pct": "+2.75%", "limitUp": false }
+        ]
+      }
+    ]
+  },
+  "weakeningSectors": {
+    "basis": "依 12/22 收盤資料整理（參考截圖）",
+    "groups": [
+      {
+        "name": "半導體設備／材料",
+        "badge": "轉弱",
+        "stocks": [
+          { "code": "2360", "name": "致茂", "close": "952", "pct": "-8.46%" },
+          { "code": "3131", "name": "弘塑", "close": "1,180", "pct": "-5.60%" },
+          { "code": "3532", "name": "台勝科", "close": "194", "pct": "-3.96%" }
+        ]
+      },
+      {
+        "name": "光通訊",
+        "badge": "轉弱",
+        "stocks": [
+          { "code": "3081", "name": "聯亞", "close": "1,490", "pct": "-5.70%" },
+          { "code": "3450", "name": "聯鈞", "close": "276", "pct": "-3.83%" },
+          { "code": "3163", "name": "波若威", "close": "374.5", "pct": "-1.32%" }
+        ]
+      },
+      {
+        "name": "IPC／電源",
+        "badge": "轉弱",
+        "stocks": [
+          { "code": "2308", "name": "台達電", "close": "1,060", "pct": "-4.50%" },
+          { "code": "2395", "name": "研華", "close": "818", "pct": "-4.10%" },
+          { "code": "6166", "name": "凌華", "close": "135", "pct": "-3.23%" }
+        ]
+      }
+    ]
+  },
+  "roundLevels": {
+    "basis": "報價日期 12/23 13:30｜觀察範圍：12/22 成交量前 100 名（上市櫃合併），關卡為 50 的倍數",
+    "summary": {
+      "touched": 25,
+      "approaching3pct": 4,
+      "heldVsBroken": "8 / 15"
+    },
+    "items": [
+      {
+        "code": "1802",
+        "name": "台玻",
+        "price": 50.0,
+        "pct": -5.66,
+        "level": 50,
+        "distPct": 0.0,
+        "status": "正在 50 關卡",
+        "tone": "warn",
+        "low": 49.9,
+        "high": 53.3,
+        "volRank": 4,
+        "volume": "85,215 張"
+      },
+      {
+        "code": "2344",
+        "name": "華邦電",
+        "price": 100.0,
+        "pct": -3.85,
+        "level": 100,
+        "distPct": 0.0,
+        "status": "正在 100 關卡",
+        "tone": "warn",
+        "low": 100.0,
+        "high": 106.5,
+        "volRank": 9,
+        "volume": "52,633 張"
+      },
+      {
+        "code": "3450",
+        "name": "聯鈞",
+        "price": 248.5,
+        "pct": -9.96,
+        "level": 250,
+        "distPct": -0.60,
+        "status": "已跌破 250（今日跌破）",
+        "tone": "down",
+        "low": 248.5,
+        "high": 276.0,
+        "volRank": 100,
+        "volume": "4,017 張"
+      }
+    ]
+  },
+  "intradaySignals": {
+    "isPlaceholder": true,
+    "note": "參考截圖中該模組之標題與個股代號已遮蔽，為遵守零編造原則，僅預留標準卡片介面（做多／做空、進場價、VWAP、止損價、內外盤力道條、同族群方向、結果結算），待接入盤中資料源後自動呈現。",
+    "expectedSchema": {
+      "side": "long | short",
+      "code": "2330",
+      "name": "台積電",
+      "triggerTime": "09:20",
+      "entryPrice": 0,
+      "vwap": 0,
+      "stopPrice": 0,
+      "innerPct": 50,
+      "outerPct": 50,
+      "sectorDirection": "順勢 / 逆勢",
+      "result": "win | loss | pending"
+    },
+    "items": []
+  }
+}

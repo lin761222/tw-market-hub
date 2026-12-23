@@ -12,6 +12,7 @@
 | **早盤分析** | 週一至週五 **07:15** | `data/morning/latest.json`<br>`data/morning/YYYY-MM-DD.json` | `docs/schemas/morning.schema.json` |
 | **盤後解析** | 週一至週五 **15:15** | `data/after-hours/latest.json`<br>`data/after-hours/YYYY-MM-DD.json` | `docs/schemas/after-hours.schema.json` |
 | **分析師摘要** | 週一至週五 **18:15** | `data/analysts/latest.json`<br>`data/analysts/YYYY-MM-DD.json` | `docs/schemas/analysts.schema.json` |
+| **盤面雷達** | 盤前／盤後同步（選用） | `data/radar/latest.json`<br>`data/radar/YYYY-MM-DD.json` | `docs/schemas/radar.schema.json` |
 
 更新任一區塊後，也請同步更新 `data/manifest.json` 內該區塊的 `dates` 陣列（新日期放前面、去重）與頂層 `generatedAt`（ISO-8601，`+08:00`）。
 

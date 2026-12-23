@@ -21,6 +21,12 @@
       "schedule": "週一至週五 18:15",
       "latest": "data/analysts/latest.json",
       "dates": ["2026-12-23"]
+    },
+    "radar": {
+      "label": "盤面雷達",
+      "schedule": "盤前／盤後同步",
+      "latest": "data/radar/latest.json",
+      "dates": ["2026-12-23"]
     }
   }
 }

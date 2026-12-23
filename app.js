@@ -7,6 +7,8 @@ const state = {
   morning: null,
   afterHours: null,
   analysts: null,
+  radar: null,
+  radarThreshold: 3,
   history: null
 };
 
@@ -881,6 +883,190 @@ function renderAnalysts() {
   });
 }
 
+function renderRadar() {
+  const panel = document.getElementById('panel-radar');
+  const d = state.radar;
+  if (!panel || !d) return;
+
+  const mo = d.marketOutlook;
+  const rl = d.roundLevels;
+  const filteredLevels = (rl.items || []).filter((it) => Math.abs(it.distPct) <= state.radarThreshold);
+
+  panel.innerHTML = `
+    <div class="split-2" style="margin-bottom:20px;">
+      <article class="hero">
+        <div class="hero-top">
+          <div class="hero-meta">
+            <span class="stance-pill is-down">${esc(mo.direction)}</span>
+            <span class="date-chip">${esc(mo.title)}</span>
+          </div>
+          <span class="stat-badge is-warn">訊號：${esc(mo.signalStrength)}</span>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 10px;">
+          <div class="metric-card grp-1" style="flex:1;min-width:140px;">
+            <span class="metric-name">綜合評分</span>
+            <div class="metric-price">${esc(mo.score)}</div>
+          </div>
+          <div class="metric-card grp-2" style="flex:1;min-width:140px;">
+            <span class="metric-name">預估跳空幅度</span>
+            <div class="metric-price">${esc(mo.gapEstimate)}</div>
+          </div>
+        </div>
+        <p class="hero-detail">${esc(mo.note)}</p>
+      </article>
+
+      <article class="chart-card" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="chart-head" style="margin-bottom:0;">
+          <h3 class="chart-title"><span class="dot-purple"></span>預測準確率追蹤</h3>
+          <span class="muted" style="font-size:0.8em;">收盤自動對答案</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="metric-card grp-0">
+            <span class="metric-name">累積命中率</span>
+            <div class="metric-price">${esc(mo.history.totalHitRate)}</div>
+            <span class="metric-note">已判定 ${mo.history.resolvedDays} 天</span>
+          </div>
+          <div class="metric-card grp-2">
+            <span class="metric-name">近 20 天命中率</span>
+            <div class="metric-price">${esc(mo.history.recent20HitRate)}</div>
+            <span class="metric-note">未接入回測前保留 —</span>
+          </div>
+        </div>
+        ${(mo.history.recentLogs || []).map((log) => `
+          <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);font-size:0.9em;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <span><strong class="mono">${esc(log.date)}</strong> <span class="delta-pill is-down">${esc(log.call)}</span></span>
+              <span class="mono muted">${esc(log.actual)}</span>
+            </div>
+            <div class="muted" style="font-size:0.85em;">${esc(log.detail)}</div>
+          </div>
+        `).join('')}
+      </article>
+    </div>
+
+    <div class="split-2" style="margin-bottom:22px;">
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3 class="chart-title"><span class="dot-pink"></span>昨日強勢族群</h3>
+          <span class="muted" style="font-size:0.82em;">${esc(d.strongSectors.basis)}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${d.strongSectors.groups.map((g) => `
+            <div style="padding:12px 14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong>${esc(g.name)}</strong>
+                <span class="stat-badge is-up">${esc(g.badge)}</span>
+              </div>
+              ${g.stocks.map((s) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed var(--border);">
+                  <span><span class="mono muted">${esc(s.code)}</span> <strong>${esc(s.name)}</strong> ${s.limitUp ? '<span class="delta-pill is-up">漲停</span>' : ''}</span>
+                  <span class="mono pct-val is-up">${esc(s.close)}（${esc(s.pct)}）</span>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+          <div class="cal-note" style="border-radius:10px;border:1px solid var(--border);">觀察重點：${esc(d.strongSectors.watchNote)}</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3 class="chart-title"><span class="dot-green"></span>強勢股轉弱</h3>
+          <span class="muted" style="font-size:0.82em;">${esc(d.weakeningSectors.basis)}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${d.weakeningSectors.groups.map((g) => `
+            <div style="padding:12px 14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong>${esc(g.name)}</strong>
+                <span class="stat-badge is-down">${esc(g.badge)}</span>
+              </div>
+              ${g.stocks.map((s) => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px dashed var(--border);">
+                  <span><span class="mono muted">${esc(s.code)}</span> <strong>${esc(s.name)}</strong></span>
+                  <span class="mono pct-val is-down">${esc(s.close)}（${esc(s.pct)}）</span>
+                </div>
+              `).join('')}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="dot-amber"></span>整數關卡（50 倍數） <span class="section-count">顯示 ${filteredLevels.length} 檔示範</span></h2>
+        <div class="toolbar">
+          ${[1, 2, 3].map((t) => `
+            <button type="button" class="filter-pill ${state.radarThreshold === t ? 'is-active' : ''}" data-radar-th="${t}">
+              距關卡 ${t}% 內
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="metric-card grp-1">
+          <span class="metric-name">今日已碰到關卡</span>
+          <div class="metric-price">${rl.summary.touched} 檔</div>
+        </div>
+        <div class="metric-card grp-0">
+          <span class="metric-name">接近關卡中（3% 內）</span>
+          <div class="metric-price">${rl.summary.approaching3pct} 檔</div>
+        </div>
+        <div class="metric-card grp-2">
+          <span class="metric-name">碰關後站上／跌破</span>
+          <div class="metric-price">${esc(rl.summary.heldVsBroken)}</div>
+        </div>
+      </div>
+      <div class="card-shell" style="padding:16px 18px;display:flex;flex-direction:column;gap:14px;">
+        <div class="muted" style="font-size:0.86em;">${esc(rl.basis)}</div>
+        ${filteredLevels.map((it) => {
+          const span = Math.max(0.1, it.high - it.low);
+          const posPct = Math.max(0, Math.min(100, ((it.price - it.low) / span) * 100));
+          const lvlPct = Math.max(0, Math.min(100, ((it.level - it.low) / span) * 100));
+          return `
+            <article style="padding:14px 16px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <div><span class="mono muted">${esc(it.code)}</span> <strong style="font-size:1.1em;">${esc(it.name)}</strong></div>
+                <span class="stat-badge ${it.tone === 'down' ? 'is-down' : 'is-warn'}">${esc(it.status)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="mono pct-val is-down">${it.price}（${it.pct.toFixed(2)}%）</span>
+                <span class="muted" style="font-size:0.86em;">距關卡 <strong class="mono">${it.distPct.toFixed(2)}%</strong> · 量第 ${it.volRank} 名 · ${esc(it.volume)}</span>
+              </div>
+              <div style="position:relative;height:8px;border-radius:999px;background:var(--border-strong);margin:8px 0 6px;">
+                <div style="position:absolute;top:-4px;bottom:-4px;left:${lvlPct.toFixed(1)}%;width:3px;background:var(--accent);border-radius:2px;" title="整數關卡 ${it.level}"></div>
+                <div style="position:absolute;top:-4px;left:calc(${posPct.toFixed(1)}% - 7px);width:14px;height:14px;border-radius:50%;background:var(--down);border:2px solid var(--bg-card);" title="現價 ${it.price}"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.8em;" class="mono muted">
+                <span>低 ${it.low}</span>
+                <span style="color:var(--accent);">關卡 ${it.level}</span>
+                <span>高 ${it.high}</span>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="empty-card">
+        <span class="focus-tag">盤中／回測訊號介面（零編造佔位）</span>
+        <h3>當沖／回測觸發追蹤卡</h3>
+        <p>${esc(d.intradaySignals.note)}</p>
+        <pre class="code-preview">${esc(JSON.stringify(d.intradaySignals.expectedSchema, null, 2))}</pre>
+      </div>
+    </section>
+  `;
+
+  panel.querySelectorAll('[data-radar-th]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.radarThreshold = Number(btn.dataset.radarTh);
+      renderRadar();
+    });
+  });
+}
+
 function initApiDialog() {
   const btn = document.getElementById('api-btn');
   const dialog = document.getElementById('api-dialog');
@@ -895,7 +1081,9 @@ function initApiDialog() {
     { name: '總索引 Manifest', path: 'data/manifest.json' },
     { name: '早盤分析 Latest', path: 'data/morning/latest.json' },
     { name: '盤後解析 Latest', path: 'data/after-hours/latest.json' },
-    { name: '分析師摘要 Latest', path: 'data/analysts/latest.json' }
+    { name: '分析師摘要 Latest', path: 'data/analysts/latest.json' },
+    { name: '盤面雷達 Latest', path: 'data/radar/latest.json' },
+    { name: '近兩月歷史 History', path: 'data/history.json' }
   ];
 
   list.innerHTML = endpoints.map((e) => {
@@ -936,19 +1124,22 @@ async function boot() {
   initApiDialog();
 
   try {
-    const [morning, afterHours, analysts, history] = await Promise.all([
+    const [morning, afterHours, analysts, radar, history] = await Promise.all([
       fetch('data/morning/latest.json').then((r) => r.json()),
       fetch('data/after-hours/latest.json').then((r) => r.json()),
       fetch('data/analysts/latest.json').then((r) => r.json()),
+      fetch('data/radar/latest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
       fetch('data/history.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
     ]);
     state.morning = morning;
     state.afterHours = afterHours;
     state.analysts = analysts;
+    state.radar = radar;
     state.history = history;
     renderMorning();
     renderAfterHours();
     renderAnalysts();
+    renderRadar();
     updateUpdatedLabel();
   } catch (err) {
     const banner = document.getElementById('cors-banner');
