@@ -44,6 +44,7 @@
 - 若該執行環境有授權 Notion，可同步依 `stock-notion-update` 規則更新 Notion「📈 股票紀錄」。
 
 ### C. 分析師摘要（18:15）→ `data/analysts/latest.json`
+- 固定追蹤清單以 [`data/analysts/channels.json`](data/analysts/channels.json) 為準（共 9 位啟用頻道：**藍登耀、紀緯明、艾綸說、李忠興、老王愛說笑、李蜀芳、林鈺凱、阮蕙慈、鄭瑞宗**；若有查無新片之頻道請標註 `"—"`，絕不編造）。
 - 搜尋當日或最近 1 個交易日之台股分析師 YouTube 最新影片，記錄：
   - `channel`（頻道名稱）、`videoTitle`（影片標題）、`publishedAt`（`YYYY-MM-DD`）、`url`（查到的真實連結或 `"—"`）
   - `stance`（`"bullish"` / `"neutral"` / `"bearish"`）
