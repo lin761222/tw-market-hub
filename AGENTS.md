@@ -45,13 +45,15 @@
 
 ### C. 分析師摘要（18:15）→ `data/analysts/latest.json`
 - 固定追蹤清單以 [`data/analysts/channels.json`](data/analysts/channels.json) 為準（共 9 位啟用頻道：**藍登耀、紀緯明、艾綸說、李忠興、老王愛說笑、李蜀芳、林鈺凱、阮蕙慈、鄭瑞宗**；若有查無新片之頻道請標註 `"—"`，絕不編造）。
-- 搜尋當日或最近 1 個交易日之台股分析師 YouTube 最新影片，記錄：
+- **逐位追問個股（必做，防漏抓同音字）**：當影片全部匯入 NotebookLM（或整理工具）後，除了做整體總結外，**必須針對每位分析師各別再追問一次**「列出該影片提到的所有個股名稱與簡短觀點」，並留意 YouTube 語音辨識同音校正（例：`支通→資通`、`林群→凌群`、`官帽→關貿`、`01→零壹`）。
+- **頂部共識個股統計（`consensusStocks`）**：彙整所有分析師的 `mentionedStocks`，找出 **至少 2 位提及** 的個股，依提及人數由多到少寫入 `consensusStocks`（欄位：`stock`、`count`、`analysts`），並明確標註「僅統計提及次數，不把提及等同推薦」。
+- 每位頻道記錄：
   - `channel`（頻道名稱）、`videoTitle`（影片標題）、`publishedAt`（`YYYY-MM-DD`）、`url`（查到的真實連結或 `"—"`）
   - `stance`（`"bullish"` / `"neutral"` / `"bearish"`）
   - `keyPoints`（大盤多空、主流族群重點陣列）
   - `mentionedStocks`（點名個股，如 `["2330 台積電"]`）
   - `sopNote`（風險控管與 SOP 檢核，不給推薦指數；與分析師觀點衝突時以 SOP 為準）
-- 另將所有查到的 YouTube 連結彙整到 `notebookLmLinks` 陣列，方便一鍵複製做字幕深度整理。
+- 另將所有查到的 YouTube 連結彙整到 `notebookLmLinks` 陣列，方便一鍵複製做深度整理。
 
 ---
 

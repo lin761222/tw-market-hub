@@ -6,7 +6,8 @@ const state = {
   newsCategory: '全部',
   morning: null,
   afterHours: null,
-  analysts: null
+  analysts: null,
+  history: null
 };
 
 const esc = (str = '') =>
@@ -629,7 +630,7 @@ function renderAfterHours() {
 
     <section class="section">
       <div class="section-head">
-        <h2 class="section-title"><span class="dot-amber"></span>四大權值股收盤</h2>
+        <h2 class="section-title"><span class="dot-amber"></span>重點觀察股收盤</h2>
       </div>
       <div class="market-grid">
         ${d.heavyweights.map((h) => `
@@ -640,10 +641,105 @@ function renderAfterHours() {
             </div>
             <div class="metric-price">${esc(h.close)}</div>
             <div class="metric-change-row">
-              <span class="delta-pill ${dirClass(h.direction)}">${esc(h.change)} 元</span>
+              <span class="delta-pill ${dirClass(h.direction)}">${esc(h.change)}</span>
             </div>
           </article>
         `).join('')}
+      </div>
+    </section>
+
+    ${renderHistorySection()}
+  `;
+}
+
+function renderHistorySection() {
+  const hist = state.history?.records || [];
+  if (hist.length < 2) return '';
+
+  const vals = hist.map((r) => r.twii);
+  const minV = Math.min(...vals);
+  const maxV = Math.max(...vals);
+  const pad = Math.max(200, (maxV - minV) * 0.12);
+  const lo = minV - pad;
+  const hi = maxV + pad;
+
+  const w = 960;
+  const h = 240;
+  const pL = 62;
+  const pR = 20;
+  const pT = 18;
+  const pB = 34;
+  const cw = w - pL - pR;
+  const ch = h - pT - pB;
+
+  const xOf = (i) => pL + (i / (hist.length - 1)) * cw;
+  const yOf = (v) => pT + ((hi - v) / (hi - lo)) * ch;
+
+  const pts = hist.map((r, i) => `${xOf(i).toFixed(1)},${yOf(r.twii).toFixed(1)}`).join(' ');
+  const area = `${xOf(0).toFixed(1)},${h - pB} ${pts} ${xOf(hist.length - 1).toFixed(1)},${h - pB}`;
+  const last = hist[hist.length - 1];
+  const first = hist[0];
+  const periodPct = (((last.twii - first.twii) / first.twii) * 100).toFixed(2);
+  const recentRows = [...hist].reverse().slice(0, 12);
+
+  return `
+    <section class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="dot-cyan"></span>近兩個月加權指數走勢（Notion ${hist.length} 交易日）</h2>
+        <span class="stat-badge ${Number(periodPct) >= 0 ? 'is-up' : 'is-down'}">${esc(first.date)} → ${esc(last.date)}：${Number(periodPct) >= 0 ? '+' : ''}${periodPct}%</span>
+      </div>
+      <div class="card-shell" style="padding:16px 18px;margin-bottom:14px;">
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;" aria-label="近兩個月加權指數走勢圖">
+          <defs>
+            <linearGradient id="twiiGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--cat-blue)" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="var(--cat-blue)" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${pL}" y1="${yOf(maxV).toFixed(1)}" x2="${w - pR}" y2="${yOf(maxV).toFixed(1)}" stroke="var(--border)" stroke-dasharray="4 4" />
+          <line x1="${pL}" y1="${yOf(minV).toFixed(1)}" x2="${w - pR}" y2="${yOf(minV).toFixed(1)}" stroke="var(--border)" stroke-dasharray="4 4" />
+          <text x="${pL - 8}" y="${yOf(maxV).toFixed(1) + 4}" text-anchor="end" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">${Math.round(maxV).toLocaleString()}</text>
+          <text x="${pL - 8}" y="${yOf(minV).toFixed(1) + 4}" text-anchor="end" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">${Math.round(minV).toLocaleString()}</text>
+          <polygon points="${area}" fill="url(#twiiGrad)" />
+          <polyline points="${pts}" fill="none" stroke="var(--cat-blue)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+          <circle cx="${xOf(hist.length - 1).toFixed(1)}" cy="${yOf(last.twii).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg-card)" stroke-width="2" />
+          <text x="${xOf(0).toFixed(1)}" y="${h - 10}" text-anchor="start" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">${esc(first.date)}</text>
+          <text x="${xOf(Math.floor(hist.length / 2)).toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">${esc(hist[Math.floor(hist.length / 2)].date)}</text>
+          <text x="${xOf(hist.length - 1).toFixed(1)}" y="${h - 10}" text-anchor="end" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">${esc(last.date)}</text>
+        </svg>
+      </div>
+      <div class="card-shell">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>加權收盤</th>
+                <th>漲跌%</th>
+                <th>外資(億)</th>
+                <th>燈號</th>
+                <th>市場一句話</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${recentRows.map((r) => {
+                const c = r.chgPct > 0 ? 'is-up' : r.chgPct < 0 ? 'is-down' : 'is-flat';
+                const f = r.foreignBillion;
+                const fc = f > 0 ? 'is-up' : f < 0 ? 'is-down' : 'is-flat';
+                return `
+                  <tr>
+                    <td class="mono nowrap">${esc(r.date)}</td>
+                    <td class="mono nowrap">${Number(r.twii).toLocaleString()}</td>
+                    <td class="mono nowrap pct-val ${c}">${r.chgPct != null ? `${r.chgPct > 0 ? '+' : ''}${r.chgPct}%` : '—'}</td>
+                    <td class="mono nowrap pct-val ${fc}">${f != null ? `${f > 0 ? '+' : ''}${f}` : '—'}</td>
+                    <td class="nowrap">${esc(r.light)}</td>
+                    <td class="verdict-text">${esc(r.note)}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   `;
@@ -692,6 +788,37 @@ function renderAnalysts() {
       </div>
       ${d.sopReminder ? `<p class="hero-detail" style="margin-top:10px;">SOP 原則：${esc(d.sopReminder)}</p>` : ''}
     </article>
+
+    ${d.consensusStocks?.length ? `
+      <section class="section" style="margin-bottom:20px;">
+        <div class="section-head">
+          <h2 class="section-title"><span class="dot-green"></span>今日共識個股觀察（提及 ≥ 2 位） <span class="section-count">${d.consensusStocks.length} 檔</span></h2>
+          <span class="stat-badge is-warn">僅統計提及次數，不把提及等同推薦</span>
+        </div>
+        <div class="card-shell">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>個股</th>
+                  <th>提及人數</th>
+                  <th>提及分析師</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${d.consensusStocks.map((cs) => `
+                  <tr>
+                    <td class="nowrap"><strong>${esc(cs.stock)}</strong></td>
+                    <td class="mono nowrap"><span class="stat-badge ${cs.count >= 4 ? 'is-up' : cs.count === 3 ? 'is-warn' : ''}">${cs.count} 位</span></td>
+                    <td><div class="chips">${cs.analysts.map((a) => `<span class="tw-chip">${esc(a)}</span>`).join('')}</div></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    ` : ''}
 
     ${(d.commonThemes?.length || d.divergences?.length) ? `
       <div class="split-2" style="margin-bottom:18px;">
@@ -809,14 +936,16 @@ async function boot() {
   initApiDialog();
 
   try {
-    const [morning, afterHours, analysts] = await Promise.all([
+    const [morning, afterHours, analysts, history] = await Promise.all([
       fetch('data/morning/latest.json').then((r) => r.json()),
       fetch('data/after-hours/latest.json').then((r) => r.json()),
-      fetch('data/analysts/latest.json').then((r) => r.json())
+      fetch('data/analysts/latest.json').then((r) => r.json()),
+      fetch('data/history.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
     ]);
     state.morning = morning;
     state.afterHours = afterHours;
     state.analysts = analysts;
+    state.history = history;
     renderMorning();
     renderAfterHours();
     renderAnalysts();
