@@ -19,9 +19,9 @@
   ],
   "institutional": [
     { "name": "外資", "amount": -158.11, "unit": "億元", "note": "轉賣超" },
-    { "name": "投信", "amount": -33.28, "unit": "億元", "note": "賣超" },
+    { "name": "投信", "amount": -20.60, "unit": "億元", "note": "賣超（證交所 BFI82U 官方）" },
     { "name": "自營商", "amount": 0.12, "unit": "億元", "note": "自行 +3.92／避險 -3.80" },
-    { "name": "三大法人合計", "amount": -191.27, "unit": "億元", "note": "證交所收盤統計" }
+    { "name": "三大法人合計", "amount": -178.59, "unit": "億元", "note": "證交所 BFI82U 官方" }
   ],
   "futuresChips": {
     "foreignNetShortChange": "-2,322 口（空單回補）",
