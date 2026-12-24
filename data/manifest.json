@@ -1,7 +1,7 @@
 {
   "siteName": "台股情報站 · Market Hub",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-24T15:15:00+08:00",
+  "generatedAt": "2026-12-24T18:22:00+08:00",
   "history": "data/history.json",
   "sections": {
     "morning": {
@@ -20,7 +20,7 @@
       "label": "分析師摘要",
       "schedule": "週一至週五 18:15",
       "latest": "data/analysts/latest.json",
-      "dates": ["2026-12-23"]
+      "dates": ["2026-12-24", "2026-12-23"]
     },
     "radar": {
       "label": "盤面雷達",
