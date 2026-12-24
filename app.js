@@ -97,7 +97,11 @@ function updateUpdatedLabel() {
 }
 
 /* VIX 半圓儀表盤 SVG（0~35 區間） */
-function renderVixGauge(vixVal = 17.35) {
+function renderVixGauge(vixItem) {
+  const vixVal = parseFloat(String(vixItem?.price ?? '').replace(/[^0-9.]/g, '')) || 0;
+  const subLabel = vixItem
+    ? `${vixItem.points ? vixItem.points + ' ' : ''}(${vixItem.change || '—'})`
+    : '—';
   const maxV = 35;
   const clamped = Math.max(0, Math.min(maxV, vixVal));
   const angle = Math.PI - (clamped / maxV) * Math.PI; // 180deg -> 0deg
@@ -141,8 +145,8 @@ function renderVixGauge(vixVal = 17.35) {
         <circle cx="${cx}" cy="${cy}" r="5.5" fill="var(--text)" />
       </svg>
       <div style="text-align:center;margin:-6px 0 4px;">
-        <div class="mono" style="font-size:36px;font-weight:800;line-height:1.15;color:var(--text);">${vixVal.toFixed(2)}</div>
-        <div class="mono muted" style="font-size:16.5px;font-weight:600;">+0.35 (+2.06%)</div>
+        <div class="mono" style="font-size:36px;font-weight:800;line-height:1.15;color:var(--text);">${vixItem?.price ? vixVal.toFixed(2) : '—'}</div>
+        <div class="mono muted" style="font-size:16.5px;font-weight:600;">${esc(subLabel)}</div>
       </div>
       <div class="gauge-legend">
         <span style="color:#22c55e;">&lt;15 平穩</span>
@@ -219,17 +223,19 @@ function renderMorning() {
 
   const maxAbs = Math.max(10, ...d.usTwLinks.map((s) => Math.abs(s.pct)));
 
-  const indexBars = [
-    { name: '費城半導體 ^SOX', pct: -4.57 },
-    { name: '台積電 ADR TSM', pct: -3.10 },
-    { name: '韓國綜合 KOSPI', pct: -2.21 },
-    { name: '那斯達克現貨', pct: -1.08 },
-    { name: '台指期夜盤 TXF', pct: -0.86 },
-    { name: '日經 225 ^N225', pct: -0.69 },
-    { name: '標普 500 現貨', pct: -0.42 },
-    { name: '道瓊工業現貨', pct: -0.04 }
-  ];
-  const idxMax = 5.0;
+  const allMarketItems = (d.markets || []).flatMap((g) => g.items || []);
+  const vixItem = allMarketItems.find((m) => m.symbol === '^VIX') || null;
+  const indexSymbols = ['^SOX', 'TSM', 'KOSPI', '^N225', 'TXF', 'NQ=F', 'ES=F', 'YM=F'];
+  const indexBars = allMarketItems
+    .filter((m) => indexSymbols.includes(m.symbol))
+    .map((m) => {
+      const match = String(m.change || '').match(/[+-]?\d+(?:\.\d+)?/);
+      const pct = match ? parseFloat(match[0]) : null;
+      return { name: `${m.name} ${m.symbol}`, pct };
+    })
+    .filter((b) => b.pct !== null && !Number.isNaN(b.pct))
+    .sort((a, b) => b.pct - a.pct);
+  const idxMax = Math.max(2, ...indexBars.map((b) => Math.abs(b.pct))) * 1.1;
 
   const allHeatmap = [
     ...d.usTwLinks.map((s) => ({ ticker: s.ticker, name: s.name, pct: s.pct, sector: s.sector, listed: true })),
@@ -259,7 +265,7 @@ function renderMorning() {
         <h1 class="hero-summary">${esc(d.headline.summary)}</h1>
         <p class="hero-detail">${esc(d.headline.detail)}</p>
       </article>
-      ${renderVixGauge(17.35)}
+      ${renderVixGauge(vixItem)}
     </div>
 
     <div class="grid-3">
@@ -299,7 +305,7 @@ function renderMorning() {
       <div class="chart-card" style="display:flex;flex-direction:column;justify-content:center;">
         <div class="chart-head">
           <h3 class="chart-title"><span class="dot-purple"></span>15 檔美股強弱結構</h3>
-          <span class="muted" style="font-size:17.2px;">2026/12/22 美股收盤</span>
+          <span class="muted" style="font-size:17.2px;">${esc(d.displayDate)}</span>
         </div>
         ${renderSentimentDonut(d)}
       </div>

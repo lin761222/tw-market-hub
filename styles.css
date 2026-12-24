@@ -1123,8 +1123,29 @@ table.data-table tbody tr.is-highlight {
 }
 
 /* RWD */
-@media (max-width: 1120px) {
-  .market-grid.cols-5 { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.hero-grid > *,
+.chart-row > *,
+.grid-3 > *,
+.split-2 > *,
+.inst-grid > *,
+.market-grid > *,
+.card-shell,
+.chart-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .chart-row,
+  .split-2 {
+    grid-template-columns: 1fr;
+  }
+  .market-grid.cols-5 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .heatmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 

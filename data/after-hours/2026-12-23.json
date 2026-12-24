@@ -18,16 +18,16 @@
     { "name": "日經 225（12/23）", "value": "60,196.63", "change": "-1.34%", "points": "-816.97", "direction": "down", "note": "來源：Notion 股票紀錄" }
   ],
   "institutional": [
-    { "name": "外資", "amount": 103.90, "unit": "億元", "note": "逆勢買超" },
-    { "name": "投信", "amount": -77.19, "unit": "億元", "note": "年底結帳賣超" },
-    { "name": "自營商", "amount": -58.75, "unit": "億元", "note": "調節賣超" },
-    { "name": "三大法人合計", "amount": -32.04, "unit": "億元", "note": "內資賣壓主導" }
+    { "name": "外資", "amount": 103.90, "unit": "億元", "note": "逆勢買超（初步統計）" },
+    { "name": "投信", "amount": -77.19, "unit": "億元", "note": "初步統計（官方彙整口徑見 -95.12 億差異）" },
+    { "name": "自營商", "amount": -58.75, "unit": "億元", "note": "調節賣超（初步統計）" },
+    { "name": "三大法人合計", "amount": -32.04, "unit": "億元", "note": "初步統計（官方彙整口徑見 -49.49 億差異）" }
   ],
   "futuresChips": {
     "foreignNetShortChange": "—（以期交所公告為準）",
     "foreignNetShortTotal": "—",
     "basis": "正價差 +119.87（TX 202701 日盤 37,391，量 70,225 口）",
-    "comment": "成交金額 7,081.14 億元；外資現貨逆勢買超 103.90 億元，但投信與自營合計賣超逾 135 億元。SOP 保護傘位於綠傘區（月轉折約 40,447 點）。"
+    "comment": "成交金額 7,081.14 億元；外資現貨初步統計逆勢買超 103.90 億元，投信與自營合計賣超逾 135 億元。SOP 保護傘位於綠傘區（月轉折公式：(49,968.92+35,442.41)÷2 = 42,705.67）。"
   },
   "heavyweights": [
     { "code": "2330", "name": "台積電", "close": "2,065", "change": "-80 (-3.73%)", "direction": "down" },
@@ -35,7 +35,7 @@
     { "code": "2308", "name": "台達電", "close": "990", "change": "-70 (-6.60%)", "direction": "down" },
     { "code": "3443", "name": "創意", "close": "6,030", "change": "跌停 (-10%)", "direction": "down" },
     { "code": "3661", "name": "世芯-KY", "close": "4,200", "change": "跌停 (-9.97%)", "direction": "down" },
-    { "code": "2382", "name": "廣達", "close": "288.5", "change": "+0.70%", "direction": "up" }
+    { "code": "2382", "name": "廣達", "close": "288.5", "change": "+0.70%（另來源見 289.5）", "direction": "up" }
   ],
   "sectorRotation": {
     "strong": ["資安／PQC（中華資安 675 漲停、全景軟體 220.5 漲停）", "部分網通（智易 208 漲停、中磊 102.5 漲停）", "防禦型生技"],
