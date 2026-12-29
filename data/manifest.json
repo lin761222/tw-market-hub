@@ -1,32 +1,51 @@
 {
   "siteName": "台股情報站 · Market Hub",
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-29T15:15:00+08:00",
+  "generatedAt": "2026-12-29T18:22:00+08:00",
   "history": "data/history.json",
   "sections": {
     "morning": {
       "label": "早盤分析",
       "schedule": "每個交易日 07:15",
       "latest": "data/morning/latest.json",
-      "dates": ["2026-12-29", "2026-12-28", "2026-12-25", "2026-12-24", "2026-12-23"]
+      "dates": [
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-25",
+        "2026-12-24",
+        "2026-12-23"
+      ]
     },
     "afterHours": {
       "label": "盤後解析",
       "schedule": "週一至週五 15:15",
       "latest": "data/after-hours/latest.json",
-      "dates": ["2026-12-29", "2026-12-28", "2026-12-24", "2026-12-23", "2026-12-22"]
+      "dates": [
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23",
+        "2026-12-22"
+      ]
     },
     "analysts": {
       "label": "分析師摘要",
       "schedule": "週一至週五 18:15",
       "latest": "data/analysts/latest.json",
-      "dates": ["2026-12-28", "2026-12-24", "2026-12-23"]
+      "dates": [
+        "2026-12-29",
+        "2026-12-28",
+        "2026-12-24",
+        "2026-12-23"
+      ]
     },
     "radar": {
       "label": "盤面雷達",
       "schedule": "盤前／盤後同步",
       "latest": "data/radar/latest.json",
-      "dates": ["2026-12-23"]
+      "dates": [
+        "2026-12-23"
+      ]
     }
   }
 }
